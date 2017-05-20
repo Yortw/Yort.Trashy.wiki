@@ -4,6 +4,7 @@ Using the disposable base classes or the DisposeAssistant from Yort.Trashy provi
 * Implements the dispose pattern correctly, including calling SuppressFinalize, ensuring unmanaged resources are disposed even if an error occurs during managed type disposal (including ThreadAbortException) etc.
 * Ensures "idempotent" disposal, i.e calling Dispose only executes the dispose logic once, subsequent calls to Dispose do nothing
 * Helps with thread-safety. The idempotency mentioned above remains true even if multiple threads try to simultaneously dispose an object. The first call will dispose the object, the others will wait for the first thread to finish then return without doing anything. Additionally you can use ObtainBusyToken or EnterBusy/ExitBusy to prevent calls to Dispose from executing while threads are calling other methods on the object.
+* Integrated tracking of disposable types.
 
 # Managed Resources Only
 Use DisposableManagedOnlyBase when
