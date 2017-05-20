@@ -64,3 +64,51 @@ public class MyDisposable : DisposableManagedOnlyBase
   }
 }
 ```
+# Extras
+Once you've inherited from one of the base classes there are a few methods that can help you with writing your other methods in the class.
+
+## Throw ObjectDisposedException When Disposed
+You can call ThrowIfDisposed() at the top of your methods to check if the object is disposed and throw an ObjectDisposedException with the correct type information provided.
+
+```c#
+  public void DoSomething()
+  {
+    ThrowIfDisposed();
+   
+    // Your logic here.
+  }
+```
+
+## Prevent Disposal While a Method Executes
+To prevent another thread from disposing your object while your method is executing you can either use ObtainBusyToken (easiest) or Enter/ExitBusy.
+
+Note, ObtainBusyToken and EnterBusy both call ThrowIfDisposed for you, so no need to do both.
+
+Using a token;
+
+```c#
+  public void DoSomething()
+  {
+    using (var busyToken = this.ObtainBusyToken()) //Disposal is blocked one this line executes.
+    {
+      // Your logic goes here.
+    } // Object allows disposable from this point on.
+  }
+```
+
+Using enter/exit busy;
+```c#
+  public void DoSomething()
+  {
+    EnterBusy(); //Disposal is blocked one this line executes.
+    try
+    {
+      // Your logic goes here.
+    } 
+    finally
+    {
+      ExitBusy(); // Object allows disposable from this point on.
+    }
+  }
+```
+
