@@ -1,5 +1,3 @@
-# TryDispose
-
 TryDispose is an extension method that targets both System.Object and System.IDisposable. System.Object is targeted to allow use with types that explicitly implement IDisposable, or for references that use types that have no direct relation IDisposable even if the instance referenced implements it.
 The purpose of TryDispose is to eliminate repetitive code often associated with disposing object instances, including;
 
