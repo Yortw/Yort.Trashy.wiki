@@ -1,5 +1,3 @@
-# DisposeAll
-
 DisposeAssistant.DisposeAll is used to dispose multiple objects in a single call. While the [[TryDispose]] extension method can be used to dispose many objects in a collection, DisposeAll allows passing each object as it's own parameter.
 
 ```c#
